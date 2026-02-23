@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles - Alfanar Fleet Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary-color)',
+                        'primary-hover': 'var(--primary-hover)',
+                        secondary: 'var(--secondary-color)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary-color: #43b6e1;
+            --primary-hover: #2a96be;
+            --secondary-color: #2a96be;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #94a3b8;
+            --sidebar-active: rgba(67, 182, 225, 0.15);
+        }
+        .sidebar-active { background-color: var(--sidebar-active); border-left-color: var(--primary-color); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-[var(--sidebar-bg)] text-white flex-shrink-0 flex flex-col">
+            <div class="p-6 border-b border-slate-600/50">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="h-12 w-12 rounded-lg bg-[var(--primary-color)] flex items-center justify-center text-white font-bold text-lg">ALF</div>
+                    <span class="font-semibold text-lg text-white">Alfanar</span>
+                </a>
+            </div>
+
+            <nav class="flex-1 py-4">
+                <ul class="space-y-1 px-3">
+                    <li>
+                        <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--sidebar-text)] hover:bg-slate-700/50 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="vehicles.html" class="sidebar-active flex items-center gap-3 px-4 py-3 rounded-lg text-white border-l-4 border-[var(--primary-color)]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1h-1M7 8a2 2 0 012-2h6a2 2 0 012 2m0 0h2a2 2 0 012 2v0M14 4v12"/></svg>
+                            Vehicles
+                        </a>
+                    </li>
+                    <li>
+                        <a href="drivers.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--sidebar-text)] hover:bg-slate-700/50 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            Drivers
+                        </a>
+                    </li>
+                    <li>
+                        <a href="fuel.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--sidebar-text)] hover:bg-slate-700/50 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2h-2m-4-1V7a2 2 0 012-2h2a2 2 0 012 2v1"/></svg>
+                            Fuel Management
+                        </a>
+                    </li>
+                    <li>
+                        <a href="maintenance.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--sidebar-text)] hover:bg-slate-700/50 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Maintenance
+                        </a>
+                    </li>
+                    <li>
+                        <a href="reports.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--sidebar-text)] hover:bg-slate-700/50 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            Reports
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Navbar -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-semibold text-gray-800">Vehicle Fleet</h1>
+                    <p class="text-sm text-gray-500 mt-0.5">Manage and monitor all fleet vehicles</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium text-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Export
+                    </button>
+                    <button class="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white font-medium text-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        Add Vehicle
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-6 overflow-auto">
+                <!-- Filters & Search -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1 relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="text" placeholder="Search by plate, VIN, or model..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-[var(--primary-color)]/30 focus:border-[var(--primary-color)] outline-none transition">
+                        </div>
+                        <select class="px-4 py-2.5 rounded-lg border border-gray-200 text-gray-700 focus:ring-2 focus:ring-[var(--primary-color)]/30 focus:border-[var(--primary-color)] outline-none bg-white">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>In Service</option>
+                            <option>Maintenance</option>
+                            <option>Inactive</option>
+                        </select>
+                        <select class="px-4 py-2.5 rounded-lg border border-gray-200 text-gray-700 focus:ring-2 focus:ring-[var(--primary-color)]/30 focus:border-[var(--primary-color)] outline-none bg-white">
+                            <option>All Types</option>
+                            <option>Sedan</option>
+                            <option>SUV</option>
+                            <option>Truck</option>
+                            <option>Van</option>
+                            <option>Bus</option>
+                        </select>
+                        <button class="px-4 py-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-sm transition">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Vehicles Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b border-gray-200">
+                                <tr>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Plate</th>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Vehicle</th>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Driver</th>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Last Service</th>
+                                    <th class="text-right px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4">
+                                        <span class="font-semibold text-gray-800">KSA-1234</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <p class="font-medium text-gray-800">Toyota Camry 2022</p>
+                                            <p class="text-xs text-gray-500">VIN: 1HGBH41JXMN109186</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Sedan</span></td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Ahmed Al-Rashid</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Jan 15, 2025</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="View"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828L18.172 5.586z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4">
+                                        <span class="font-semibold text-gray-800">KSA-5678</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <p class="font-medium text-gray-800">Ford F-150 2023</p>
+                                            <p class="text-xs text-gray-500">VIN: 1FTFW1E84LFA12345</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Truck</span></td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Mohammed Hassan</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Maintenance</span>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Feb 2, 2025</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="View"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828L18.172 5.586z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4">
+                                        <span class="font-semibold text-gray-800">KSA-9012</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <p class="font-medium text-gray-800">Hilux Pickup 2021</p>
+                                            <p class="text-xs text-gray-500">VIN: JTEBU5JR9M5123456</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Truck</span></td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-500">—</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">In Service</span>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Dec 20, 2024</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="View"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828L18.172 5.586z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4">
+                                        <span class="font-semibold text-gray-800">KSA-3456</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <p class="font-medium text-gray-800">Mercedes Sprinter 2022</p>
+                                            <p class="text-xs text-gray-500">VIN: WDB9066331N123456</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Van</span></td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Khalid Omar</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Jan 28, 2025</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="View"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828L18.172 5.586z"/></svg></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="px-6 py-4">
+                                        <span class="font-semibold text-gray-800">KSA-7890</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <p class="font-medium text-gray-800">Land Cruiser 2023</p>
+                                            <p class="text-xs text-gray-500">VIN: JTMCY7AJ5N4123456</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">SUV</span></td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Faisal Abdullah</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4"><span class="text-sm text-gray-600">Feb 10, 2025</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="View"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></button>
+                                        <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-[var(--primary-color)] transition" title="Edit"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828L18.172 5.586z"/></svg></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+                        <p class="text-sm text-gray-500">Showing <span class="font-medium text-gray-700">1</span> to <span class="font-medium text-gray-700">5</span> of <span class="font-medium text-gray-700">248</span> vehicles</p>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 rounded-lg border border-gray-200 text-gray-500 text-sm hover:bg-gray-50 disabled:opacity-50" disabled>Previous</button>
+                            <button class="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] text-white text-sm font-medium">1</button>
+                            <button class="px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 text-sm hover:bg-gray-50">2</button>
+                            <button class="px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 text-sm hover:bg-gray-50">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
